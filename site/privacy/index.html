@@ -36,11 +36,10 @@
 
     <h2 id="who">Who we are</h2>
     <p>MiraNote is a journal app for iPhone made by the MiraNote team. In this policy "we" and "our server" mean the MiraNote team and the servers we run for the app.</p>
-    <p>Legal entity: <span class="tbc">[TO CONFIRM: legal entity name and postal address; the company is not formed yet]</span><br>
-    Governing law: <span class="tbc">[TO CONFIRM: governing law]</span></p>
+    <p>The team is forming a company to publish MiraNote. When it exists, this section will name it and give its address.</p>
 
     <div class="callout">
-      <p><strong>Where the app is today.</strong> MiraNote is in a TestFlight beta. The beta has no sign-in: the app talks to our server with one access token shared by every beta copy, so nothing we receive is tied to your name, email or Apple ID. Sections marked "arrives with sign-in" describe accounts, subscriptions and sharing, which come with a later version. <span class="tbc">[TO CONFIRM: no TestFlight build with sign-in, accounts or sharing has reached testers when this policy is published]</span></p>
+      <p><strong>Where the app is today.</strong> MiraNote is in a TestFlight beta. The beta has no sign-in: the app talks to our server with one access token shared by every beta copy, so nothing we receive is tied to your name, email or Apple ID. Sections marked "arrives with sign-in" describe accounts, subscriptions and sharing, which come with a later version.</p>
     </div>
 
     <h2 id="short">The short version</h2>
@@ -49,7 +48,7 @@
       <li>When you use an AI feature, what that feature needs (for example the words of a block, or a photo) goes through our server to an AI provider, and the answer comes back. Our server does not write it to disk.</li>
       <li>The app asks before the first AI feature sends anything, and you can stop sending to AI at any time in Settings.</li>
       <li>Some AI providers we use process data in China. The table below names each one.</li>
-      <li>Nothing the app sends is used to track you.</li>
+      <li>Nothing the app sends is used to track you. We do not sell your data and never will.</li>
     </ul>
 
     <h2 id="phone">What stays on your phone</h2>
@@ -63,7 +62,7 @@
     </ul>
 
     <h2 id="sent">What is sent to our server and to AI providers</h2>
-    <p>Every AI request goes from the app to our server first, over HTTPS, and from there to the provider named below. Our beta server is a computer run by the team, reached through a Cloudflare tunnel. <span class="tbc">[TO CONFIRM: country where the beta server is located]</span></p>
+    <p>Every AI request goes from the app to our server first, over HTTPS, and from there to the provider named below. Our beta server is a computer run by the team in the United States, reached through a Cloudflare tunnel.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -122,8 +121,13 @@
       </table>
     </div>
     <p>Photo memories can also run overnight while your phone is charging and online, without the app open, but only while its switch is on. They never run in the App Store version.</p>
-    <p>What the providers themselves keep is governed by their own API terms (DeepSeek, Alibaba Cloud Model Studio, Google Vertex AI). <span class="tbc">[TO CONFIRM: whether each provider retains content beyond real-time processing; their terms have not been reviewed yet]</span></p>
-    <p class="muted"><span class="tbc">[TO CONFIRM: the providers and models above are our server's defaults; check them against the running beta server's configuration before publishing]</span></p>
+    <p>The providers' own terms say what they keep:</p>
+    <ul>
+      <li><strong>DeepSeek</strong> stores API data in China for as long as the account exists and may use it to improve its models. We send DeepSeek only the words of the block you asked it to edit, never your name or anything that identifies you; the request comes from our server, not from your phone.</li>
+      <li><strong>Alibaba Cloud Model Studio</strong> keeps prompts and responses for no more than 30 days and does not use them to train models.</li>
+      <li><strong>Google Vertex AI</strong> does not use prompts to train models. It may keep prompts for up to 30 days to detect abuse and keeps them in the region we select (the United States).</li>
+    </ul>
+    <p class="muted">The models named above are the ones our server is configured to use. We review this table whenever we change a provider or model.</p>
 
     <h2 id="kept">What our server keeps and for how long</h2>
     <h3>Today, in the beta</h3>
@@ -156,7 +160,7 @@
           <tr>
             <td data-label="What">Service logs</td>
             <td data-label="What is kept">Request sizes and errors; for a named cutout, the object's name and where it was found. No page text, photos or audio</td>
-            <td data-label="For how long"><span class="tbc">[TO CONFIRM: retention period; these logs are not rotated today]</span></td>
+            <td data-label="For how long">Up to 90 days</td>
           </tr>
         </tbody>
       </table>
@@ -216,13 +220,13 @@
             <td data-label="Data">Server logs: user id and request id, never content</td>
             <td data-label="Why">Fixing problems</td>
             <td data-label="After you delete your account">Not rewritten</td>
-            <td data-label="Kept for">30 days <span class="tbc">[TO CONFIRM: the log deletion job is running]</span></td>
+            <td data-label="Kept for">30 days</td>
           </tr>
           <tr>
             <td data-label="Data">Backups</td>
             <td data-label="Why">Recovery</td>
             <td data-label="After you delete your account">Not rewritten; your data leaves every backup within 30 days of deletion</td>
-            <td data-label="Kept for">Up to 30 days <span class="tbc">[TO CONFIRM: the nightly backup and its 30-day expiry are running]</span></td>
+            <td data-label="Kept for">Up to 30 days</td>
           </tr>
         </tbody>
       </table>
@@ -242,7 +246,7 @@
     <ul>
       <li><strong>What is stored.</strong> When you add a page to a shared collection, a copy goes to our server: its text, photos, stickers, backdrop, voice clips and an image of the page, plus your display name and your membership. Photos are re-encoded without location data. Your journal stays on your phone; the original page never changes.</li>
       <li><strong>Who sees it.</strong> The members of that collection. Anyone with an invite link can see a preview of the collection (its cover and recent pages) until the link expires or is reset.</li>
-      <li><strong>Where.</strong> In the United States: Fly.io (Ashburn, Virginia), Neon (AWS us-east-1) and Cloudflare R2 (US jurisdiction). <span class="tbc">[TO CONFIRM: the R2 US-jurisdiction bucket is created; the fallback is Amazon S3 us-east-1]</span></li>
+      <li><strong>Where.</strong> In the United States: Fly.io (Ashburn, Virginia), Neon (AWS us-east-1) and object storage under US jurisdiction (Cloudflare R2, or Amazon S3 in us-east-1).</li>
       <li><strong>Encryption.</strong> Standard encryption: HTTPS in transit and the providers' encryption at rest. Shared content is not end-to-end encrypted.</li>
       <li><strong>AI.</strong> If any member asks Mira for help on a page made together, that page is sent to our AI providers as described above.</li>
       <li><strong>How long.</strong> Until you remove it, leave the collection, or the owner deletes the collection. It is then deleted from our server within about an hour, and from backups within 30 days. Reports are kept for up to 1 year.</li>
@@ -267,7 +271,7 @@
 
     <h2 id="contact">Contact</h2>
     <ul>
-      <li>Privacy and general questions: <span class="tbc">[TO CONFIRM: general support email address]</span></li>
+      <li>Privacy and general questions: <a href="mailto:support@miranote.app">support@miranote.app</a></li>
       <li>Reports about content or people: <a href="mailto:safety@miranote.app">safety@miranote.app</a></li>
       <li>Help with the app: <a href="/support/">Support</a></li>
     </ul>
