@@ -1,0 +1,218 @@
+/* miranote.app: neutral placeholder styling until the visual identity is set. */
+:root {
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #5f5f66;
+  --line: #e2e2e6;
+  --accent: #6b4fd8;
+  --note-bg: #fff6d6;
+  --note-fg: #5c4400;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416;
+    --fg: #ececf0;
+    --muted: #a3a3ad;
+    --line: #2e2e34;
+    --accent: #a996ff;
+    --note-bg: #3a3014;
+    --note-fg: #f5dc8f;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+header.site {
+  border-bottom: 1px solid var(--line);
+}
+
+header.site .wrap {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.brand {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  padding: 32px 0 48px;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  margin: 40px 0 8px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 24px 0 4px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.meta,
+.muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero {
+  padding-top: 18vh;
+  padding-bottom: 10vh;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+}
+
+.lede {
+  font-size: 1.2rem;
+  margin: 0 0 24px;
+}
+
+.soon {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  padding: 4px 14px;
+  font-size: 0.95rem;
+}
+
+.tbc {
+  background: var(--note-bg);
+  color: var(--note-fg);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.callout {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 14px;
+  margin: 16px 0;
+}
+
+.table-wrap {
+  margin: 12px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px 8px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Phone width: each row becomes a block, each cell labelled by its column. */
+@media (max-width: 600px) {
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+
+  td {
+    border: 0;
+    padding: 2px 0;
+  }
+
+  td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 4px;
+}
+
+nav.toc ol {
+  padding-left: 1.25rem;
+  margin: 8px 0 0;
+}
+
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 32px;
+  font-size: 0.95rem;
+}
+
+footer.site nav a {
+  margin-right: 18px;
+}
+
+footer.site p {
+  color: var(--muted);
+  margin: 8px 0 0;
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - MiraNote</title>
+  <meta name="description" content="What MiraNote keeps on your phone, what it sends to our server and to AI providers, and how long anything is kept.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap"><a class="brand" href="/">MiraNote</a></div>
+  </header>
+  <main class="wrap">
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      Effective date: 2026-12-11<br>
+      Last checked against the app: 2026-12-07 (AI data notes checked against the app on 2026-11-11 and 2026-12-05, last changed 2026-12-06; account and retention notes last changed 2026-12-07; account design last changed 2026-11-20)
+    </p>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#who">Who we are</a></li>
+        <li><a href="#short">The short version</a></li>
+        <li><a href="#phone">What stays on your phone</a></li>
+        <li><a href="#sent">What is sent to our server and to AI providers</a></li>
+        <li><a href="#kept">What our server keeps and for how long</a></li>
+        <li><a href="#accounts">Accounts and subscriptions</a></li>
+        <li><a href="#shared">Shared collections</a></li>
+        <li><a href="#choices">Your choices</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="who">Who we are</h2>
+    <p>MiraNote is a journal app for iPhone made by the MiraNote team. In this policy "we" and "our server" mean the MiraNote team and the servers we run for the app.</p>
+    <p>The team is forming a company to publish MiraNote. When it exists, this section will name it and give its address.</p>
+
+    <div class="callout">
+      <p><strong>Where the app is today.</strong> MiraNote is in a TestFlight beta. The beta has no sign-in: the app talks to our server with one access token shared by every beta copy, so nothing we receive is tied to your name, email or Apple ID. Sections marked "arrives with sign-in" describe accounts, subscriptions and sharing, which come with a later version.</p>
+    </div>
+
+    <h2 id="short">The short version</h2>
+    <ul>
+      <li>Your journal (pages, photos, stickers, voice notes) lives on your phone. Our server does not store it.</li>
+      <li>When you use an AI feature, what that feature needs (for example the words of a block, or a photo) goes through our server to an AI provider, and the answer comes back. Our server does not write it to disk.</li>
+      <li>The app asks before the first AI feature sends anything, and you can stop sending to AI at any time in Settings.</li>
+      <li>Some AI providers we use process data in China. The table below names each one.</li>
+      <li>Nothing the app sends is used to track you. We do not sell your data and never will.</li>
+    </ul>
+
+    <h2 id="phone">What stays on your phone</h2>
+    <p>Your pages, photos, stickers, voice recordings and mood are stored in the app on your phone. Our server never stores them (shared collections, once they arrive, are the one exception, and only for the pages you choose to share).</p>
+    <p>These features run entirely on your phone and send nothing:</p>
+    <ul>
+      <li>plain background removal from a photo, and the sticker outline;</li>
+      <li>photo filters;</li>
+      <li>the search that picks which of your pages go with a Mira chat message;</li>
+      <li>the star jar.</li>
+    </ul>
+
+    <h2 id="sent">What is sent to our server and to AI providers</h2>
+    <p>Every AI request goes from the app to our server first, over HTTPS, and from there to the provider named below. Our beta server is a computer run by the team in the United States, reached through a Cloudflare tunnel.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">What is sent</th><th scope="col">AI provider</th><th scope="col">Region</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Feature">Clean, Expand, Polish, Shorten</td>
+            <td data-label="What is sent">The words of the block</td>
+            <td data-label="AI provider">DeepSeek</td>
+            <td data-label="Region">China</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Mira chat</td>
+            <td data-label="What is sent">Your message; up to 8 matching pages (600 characters each); the page you are editing (its elements, text and colors, and an image of the page)</td>
+            <td data-label="AI provider">DeepSeek for the text. Google Vertex AI for the page image, only when Mira looks at the page</td>
+            <td data-label="Region">DeepSeek: China. Google: Vertex AI global endpoint</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Voice dictation</td>
+            <td data-label="What is sent">The recording. It is turned into text on our own server; the audio is not sent to a provider. The text then goes to a provider for correction</td>
+            <td data-label="AI provider">Alibaba Cloud (DashScope), text only</td>
+            <td data-label="Region">Audio: our server. Text: China (Beijing)</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">AI stickers, backgrounds and pictures</td>
+            <td data-label="What is sent">Your prompt</td>
+            <td data-label="AI provider">Alibaba Cloud (DashScope)</td>
+            <td data-label="Region">China (Beijing)</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">AI edits of a photo or sticker ("make it ...")</td>
+            <td data-label="What is sent">The image and your instruction</td>
+            <td data-label="AI provider">Google Vertex AI</td>
+            <td data-label="Region">Vertex AI global endpoint</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Cutting out a named object</td>
+            <td data-label="What is sent">The image and the object's name. The provider finds the object; the cutout itself is made on our server</td>
+            <td data-label="AI provider">Google Vertex AI</td>
+            <td data-label="Region">Vertex AI global endpoint</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Photo description (placing a photo on a page, photos in chat)</td>
+            <td data-label="What is sent">The photo</td>
+            <td data-label="AI provider">Google Vertex AI</td>
+            <td data-label="Region">Vertex AI global endpoint</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Photo memories (TestFlight only, off unless you turn it on)</td>
+            <td data-label="What is sent">Moments from the last two months: up to 10 photos per moment, with the time, a rough place and labels the phone made. Repeat themes: up to 20 small photos at a time from about four months back, with time summaries, a count of distinct places (no place names, no coordinates) and the phone's labels. Photos are resized and stripped of their metadata before they are sent</td>
+            <td data-label="AI provider">Alibaba Cloud (DashScope)</td>
+            <td data-label="Region">China (Beijing)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Photo memories can also run overnight while your phone is charging and online, without the app open, but only while its switch is on. They never run in the App Store version.</p>
+    <p>The providers' own terms say what they keep:</p>
+    <ul>
+      <li><strong>DeepSeek</strong> stores API data in China for as long as the account exists and may use it to improve its models. We send DeepSeek only the words of the block you asked it to edit, never your name or anything that identifies you; the request comes from our server, not from your phone.</li>
+      <li><strong>Alibaba Cloud Model Studio</strong> keeps prompts and responses for no more than 30 days and does not use them to train models.</li>
+      <li><strong>Google Vertex AI</strong> does not use prompts to train models. It may keep prompts for up to 30 days to detect abuse and keeps them in the region we select (the United States).</li>
+    </ul>
+    <p class="muted">The models named above are the ones our server is configured to use. We review this table whenever we change a provider or model.</p>
+
+    <h2 id="kept">What our server keeps and for how long</h2>
+    <h3>Today, in the beta</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">What</th><th scope="col">What is kept</th><th scope="col">For how long</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What">Writing help, voice dictation, images</td>
+            <td data-label="What is kept">Nothing is written to disk. Requests are handled in memory; temporary files are deleted when the request ends</td>
+            <td data-label="For how long">Only during the request</td>
+          </tr>
+          <tr>
+            <td data-label="What">Mira chat</td>
+            <td data-label="What is kept">The conversation, in memory only, so follow-up questions have context</td>
+            <td data-label="For how long">1 hour after your last message, or until the server restarts</td>
+          </tr>
+          <tr>
+            <td data-label="What">Photo memories</td>
+            <td data-label="What is kept">The job and its result, in memory</td>
+            <td data-label="For how long">1 hour</td>
+          </tr>
+          <tr>
+            <td data-label="What">Photo memories log</td>
+            <td data-label="What is kept">The AI's text about the photos and the photo numbers. No photos</td>
+            <td data-label="For how long">7 days</td>
+          </tr>
+          <tr>
+            <td data-label="What">Service logs</td>
+            <td data-label="What is kept">Request sizes and errors; for a named cutout, the object's name and where it was found. No page text, photos or audio</td>
+            <td data-label="For how long">Up to 90 days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>With sign-in (arrives with sign-in)</h3>
+    <p>The account server keeps the following. Deleting your account starts the "after deletion" column.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">After you delete your account</th><th scope="col">Kept for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Data">Your account: our id for you, Apple's user identifier and team id</td>
+            <td data-label="Why">Sign-in</td>
+            <td data-label="After you delete your account">Deleted within 24 hours</td>
+            <td data-label="Kept for">While the account exists</td>
+          </tr>
+          <tr>
+            <td data-label="Data">Sign-in sessions (stored only as hashes)</td>
+            <td data-label="Why">Staying signed in</td>
+            <td data-label="After you delete your account">Cut off at once, deleted within 24 hours</td>
+            <td data-label="Kept for">Deleted 60 days after they are issued</td>
+          </tr>
+          <tr>
+            <td data-label="Data">Your choices in the app (which layout, font, color, sticker style or tone you picked). Never your content</td>
+            <td data-label="Why">Improving and personalizing MiraNote</td>
+            <td data-label="After you delete your account">Deleted at once</td>
+            <td data-label="Kept for">18 months; deleted at once when you turn the switch off</td>
+          </tr>
+          <tr>
+            <td data-label="Data">AI usage records: feature, model, amount and cost. Never content</td>
+            <td data-label="Why">Usage limits, cost reports</td>
+            <td data-label="After you delete your account">Unlinked from you</td>
+            <td data-label="Kept for">13 months from the request</td>
+          </tr>
+          <tr>
+            <td data-label="Data">Subscription records from Apple: status and dates</td>
+            <td data-label="Why">Refunds, disputes, tax</td>
+            <td data-label="After you delete your account">Unlinked from you</td>
+            <td data-label="Kept for">13 months after the subscription last expired</td>
+          </tr>
+          <tr>
+            <td data-label="Data">Apple's subscription notices</td>
+            <td data-label="Why">Audit</td>
+            <td data-label="After you delete your account">Never linked to you</td>
+            <td data-label="Kept for">1 year</td>
+          </tr>
+          <tr>
+            <td data-label="Data">App Attest device keys</td>
+            <td data-label="Why">Fraud prevention</td>
+            <td data-label="After you delete your account">Never linked to you</td>
+            <td data-label="Kept for">90 days unused</td>
+          </tr>
+          <tr>
+            <td data-label="Data">Server logs: user id and request id, never content</td>
+            <td data-label="Why">Fixing problems</td>
+            <td data-label="After you delete your account">Not rewritten</td>
+            <td data-label="Kept for">30 days</td>
+          </tr>
+          <tr>
+            <td data-label="Data">Backups</td>
+            <td data-label="Why">Recovery</td>
+            <td data-label="After you delete your account">Not rewritten; your data leaves every backup within 30 days of deletion</td>
+            <td data-label="Kept for">Up to 30 days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="accounts">Accounts and subscriptions (arrives with sign-in)</h2>
+    <ul>
+      <li>You sign in with Sign in with Apple. We store our own id for you and Apple's user identifier. We do not hold your email address.</li>
+      <li>Apple handles payment. We never see your card. We receive your subscription's status and dates from Apple, to know which features you have.</li>
+      <li>We count your AI use (which feature, which model, how much) to apply usage limits. We never store the content of those requests.</li>
+      <li>Account data is stored in the United States (a database in the AWS us-east-1 region, run by Neon), encrypted at rest.</li>
+      <li>You can delete your account in the app at any time: Settings &gt; Account &gt; Delete account. You are cut off at once and the rest is erased within 24 hours (see the table above). Your journal stays on your phone. Deleting your account does not cancel your Apple subscription; cancel it in your Apple ID settings.</li>
+    </ul>
+
+    <h2 id="shared">Shared collections (arrives with sign-in)</h2>
+    <p>Shared collections let you share chosen pages with a few people. This is the one case where your content is stored on our server.</p>
+    <ul>
+      <li><strong>What is stored.</strong> When you add a page to a shared collection, a copy goes to our server: its text, photos, stickers, backdrop, voice clips and an image of the page, plus your display name and your membership. Photos are re-encoded without location data. Your journal stays on your phone; the original page never changes.</li>
+      <li><strong>Who sees it.</strong> The members of that collection. Anyone with an invite link can see a preview of the collection (its cover and recent pages) until the link expires or is reset.</li>
+      <li><strong>Where.</strong> In the United States: Fly.io (Ashburn, Virginia), Neon (AWS us-east-1) and object storage under US jurisdiction (Cloudflare R2, or Amazon S3 in us-east-1).</li>
+      <li><strong>Encryption.</strong> Standard encryption: HTTPS in transit and the providers' encryption at rest. Shared content is not end-to-end encrypted.</li>
+      <li><strong>AI.</strong> If any member asks Mira for help on a page made together, that page is sent to our AI providers as described above.</li>
+      <li><strong>How long.</strong> Until you remove it, leave the collection, or the owner deletes the collection. It is then deleted from our server within about an hour, and from backups within 30 days. Reports are kept for up to 1 year.</li>
+      <li><strong>Deleting your account</strong> removes everything you added to shared collections. Collections you own pass to another member. Copies other people made on their own devices are outside our control.</li>
+      <li><strong>Safety.</strong> You can report content and block people. We review reports and may remove content or accounts. Reports go to <!--email_off--><a href="mailto:safety@miranote.app">safety@miranote.app</a><!--/email_off-->, and we aim to answer within 24 hours.</li>
+    </ul>
+
+    <h2 id="choices">Your choices</h2>
+    <ul>
+      <li><strong>AI consent.</strong> The app asks right before the first action that would send anything to AI, never at launch. "Not now" cancels only that action. Settings &gt; AI &amp; privacy has "Stop sending to AI" to withdraw, and "Turn on AI features" to give consent again. Without consent, the app sends nothing to AI, including background photo descriptions.</li>
+      <li><strong>Photo memories.</strong> Off unless you turn it on, with its own switch. Turning it off stops any run in progress.</li>
+      <li><strong>Your choices in the app</strong> (arrives with sign-in). The switch "Use my choices to improve and personalize MiraNote" is on by default. Turning it off deletes the choices we collected at once, stops collecting them, and turns off personalization on your phone.</li>
+      <li><strong>Delete your account</strong> (arrives with sign-in). Settings &gt; Account &gt; Delete account; see <a href="#accounts">Accounts and subscriptions</a>.</li>
+      <li><strong>Delete your journal.</strong> Delete pages in the app, or delete the app to remove your journal from the phone.</li>
+    </ul>
+
+    <h2 id="children">Children</h2>
+    <p>MiraNote is not directed to children under 13. If you believe a child under 13 has given us personal data, contact us.</p>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>When what the app sends or keeps changes, we update this page and its effective date. This page always shows the current version.</p>
+
+    <h2 id="contact">Contact</h2>
+    <ul>
+      <li>Privacy and general questions: <!--email_off--><a href="mailto:support@miranote.app">support@miranote.app</a><!--/email_off--></li>
+      <li>Reports about content or people: <!--email_off--><a href="mailto:safety@miranote.app">safety@miranote.app</a><!--/email_off--></li>
+      <li>Help with the app: <a href="/support/">Support</a></li>
+    </ul>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <nav aria-label="Site">
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+        <a href="/support/#safety">Safety</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
