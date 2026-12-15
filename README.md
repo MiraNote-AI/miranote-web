@@ -40,7 +40,7 @@ python3 -m http.server -d site
 
 Then open http://localhost:8000.
 
-Deploy to Cloudflare Pages (the owner deploys after review):
+The site is live. The owner deploys each change after review:
 
 ```bash
 npx wrangler pages deploy site --project-name miranote-site

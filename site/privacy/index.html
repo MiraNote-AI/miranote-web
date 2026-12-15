@@ -14,8 +14,8 @@
   <main class="wrap">
     <h1>Privacy Policy</h1>
     <p class="meta">
-      Effective date: 2026-12-11<br>
-      Last checked against the app: 2026-12-07 (AI data notes checked against the app on 2026-11-11 and 2026-12-05, last changed 2026-12-06; account and retention notes last changed 2026-12-07; account design last changed 2026-11-20)
+      Effective date: 2026-12-14<br>
+      Last checked against the app and the beta server: 2026-12-12
     </p>
 
     <nav class="toc" aria-label="Contents">
@@ -28,6 +28,7 @@
         <li><a href="#accounts">Accounts and subscriptions</a></li>
         <li><a href="#shared">Shared collections</a></li>
         <li><a href="#choices">Your choices</a></li>
+        <li><a href="#where">Where your data goes</a></li>
         <li><a href="#children">Children</a></li>
         <li><a href="#changes">Changes to this policy</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -39,15 +40,15 @@
     <p>The team is forming a company to publish MiraNote. When it exists, this section will name it and give its address.</p>
 
     <div class="callout">
-      <p><strong>Where the app is today.</strong> MiraNote is in a TestFlight beta. The beta has no sign-in: the app talks to our server with one access token shared by every beta copy, so nothing we receive is tied to your name, email or Apple ID. Sections marked "arrives with sign-in" describe accounts, subscriptions and sharing, which come with a later version.</p>
+      <p><strong>Where the app is today.</strong> MiraNote is in a TestFlight beta. The beta has no sign-in: the app talks to our server with one access token shared by every beta copy, so nothing our server receives is tied to your name, email or Apple ID. Our server does see the IP address each request comes from, and its service logs keep it (see <a href="#kept">What our server keeps</a>). Apple's TestFlight does give us the name and email address you were invited with, and feedback, screenshots and crash reports you send through TestFlight reach us with them. Sections marked "arrives with sign-in" describe accounts, subscriptions and sharing, which come with a later version.</p>
     </div>
 
     <h2 id="short">The short version</h2>
     <ul>
       <li>Your journal (pages, photos, stickers, voice notes) lives on your phone. Our server does not store it.</li>
-      <li>When you use an AI feature, what that feature needs (for example the words of a block, or a photo) goes through our server to an AI provider, and the answer comes back. Our server does not write it to disk.</li>
+      <li>When you use an AI feature, what that feature needs (for example the words of a block, or a photo) goes through our server to an AI provider, and the answer comes back. Our server does not store your journal; the few things it does keep, and for how long, are listed below.</li>
       <li>The app asks before the first AI feature sends anything, and you can stop sending to AI at any time in Settings.</li>
-      <li>Some AI providers we use process data in China. The table below names each one.</li>
+      <li>Some AI providers we use process data in China, and voice recordings go to a transcription service in [country]. The table below names each one and where it processes data.</li>
       <li>Nothing the app sends is used to track you. We do not sell your data and never will.</li>
     </ul>
 
@@ -62,7 +63,7 @@
     </ul>
 
     <h2 id="sent">What is sent to our server and to AI providers</h2>
-    <p>Every AI request goes from the app to our server first, over HTTPS, and from there to the provider named below. Our beta server is a computer run by the team in the United States, reached through a Cloudflare tunnel.</p>
+    <p>Every AI request goes from the app to our server first, over HTTPS, and from there to the provider named below. Our beta server is a computer run by the team in the United States. Cloudflare carries the connection between the app and our server, through a Cloudflare tunnel.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -70,8 +71,8 @@
         </thead>
         <tbody>
           <tr>
-            <td data-label="Feature">Clean, Expand, Polish, Shorten</td>
-            <td data-label="What is sent">The words of the block</td>
+            <td data-label="Feature">Clean, Expand, Polish, Shorten, Rewrite</td>
+            <td data-label="What is sent">The words of the block, or the words you selected with a little of the text around them; for Rewrite, your instruction</td>
             <td data-label="AI provider">DeepSeek</td>
             <td data-label="Region">China</td>
           </tr>
@@ -83,9 +84,9 @@
           </tr>
           <tr>
             <td data-label="Feature">Voice dictation</td>
-            <td data-label="What is sent">The recording. It is turned into text on our own server; the audio is not sent to a provider. The text then goes to a provider for correction</td>
-            <td data-label="AI provider">Alibaba Cloud (DashScope), text only</td>
-            <td data-label="Region">Audio: our server. Text: China (Beijing)</td>
+            <td data-label="What is sent">The recording. Our server sends it to a transcription service, which turns it into text; the text then goes to a provider for correction</td>
+            <td data-label="AI provider">YanYi, a transcription service run by [operator], for the audio. DeepSeek for the text</td>
+            <td data-label="Region">Audio: [country where YanYi runs]. Text: China</td>
           </tr>
           <tr>
             <td data-label="Feature">AI stickers, backgrounds and pictures</td>
@@ -123,11 +124,11 @@
     <p>Photo memories can also run overnight while your phone is charging and online, without the app open, but only while its switch is on. They never run in the App Store version.</p>
     <p>The providers' own terms say what they keep:</p>
     <ul>
-      <li><strong>DeepSeek</strong> stores API data in China for as long as the account exists and may use it to improve its models. We send DeepSeek only the words of the block you asked it to edit, never your name or anything that identifies you; the request comes from our server, not from your phone.</li>
-      <li><strong>Alibaba Cloud Model Studio</strong> keeps prompts and responses for no more than 30 days and does not use them to train models.</li>
-      <li><strong>Google Vertex AI</strong> does not use prompts to train models. It may keep prompts for up to 30 days to detect abuse and keeps them in the region we select (the United States).</li>
+      <li><strong>DeepSeek</strong> is a company in China and processes what we send it there. Its terms for API customers do not say how long it keeps that data or whether it uses it to improve its models, so assume it may do both. We send DeepSeek what the table above lists for writing help, Mira chat and the text of a voice dictation, never your name or an account identifier, and the request comes from our server, not from your phone. What you write can still identify you if it is about you.</li>
+      <li><strong>Alibaba Cloud Model Studio</strong> (its Beijing region, which we use) does not use API data to train its models without permission. Alibaba's published retention terms (no more than 30 days by default, longer where the law or security requires) are for its international regions; [retention for the Beijing region: to confirm].</li>
+      <li><strong>Google Vertex AI</strong> does not use prompts to train models. Google may log prompts to detect abuse. We use Vertex AI's global endpoint, so Google may process a request in any of its regions, not only the United States.</li>
     </ul>
-    <p class="muted">The models named above are the ones our server is configured to use. We review this table whenever we change a provider or model.</p>
+    <p class="muted">The providers named above are the ones our server is configured to use today. We review this policy whenever we change a provider or model.</p>
 
     <h2 id="kept">What our server keeps and for how long</h2>
     <h3>Today, in the beta</h3>
@@ -139,7 +140,7 @@
         <tbody>
           <tr>
             <td data-label="What">Writing help, voice dictation, images</td>
-            <td data-label="What is kept">Nothing is written to disk. Requests are handled in memory; temporary files are deleted when the request ends</td>
+            <td data-label="What is kept">Your words, recordings and photos are not stored. Requests are handled in memory; temporary files are deleted when the request ends. What the service logs keep is in the last row</td>
             <td data-label="For how long">Only during the request</td>
           </tr>
           <tr>
@@ -159,7 +160,7 @@
           </tr>
           <tr>
             <td data-label="What">Service logs</td>
-            <td data-label="What is kept">Request sizes and errors; for a named cutout, the object's name and where it was found. No page text, photos or audio</td>
+            <td data-label="What is kept">Which feature was called, the IP address the request came from, request sizes and errors. For a photo edit, the instruction you typed; for a named cutout, the object's name and where it was found; for Mira looking at a page or photo, Mira's question. No page text, photos or audio</td>
             <td data-label="For how long">Up to 90 days</td>
           </tr>
         </tbody>
@@ -256,15 +257,19 @@
 
     <h2 id="choices">Your choices</h2>
     <ul>
-      <li><strong>AI consent.</strong> The app asks right before the first action that would send anything to AI, never at launch. "Not now" cancels only that action. Settings &gt; AI &amp; privacy has "Stop sending to AI" to withdraw, and "Turn on AI features" to give consent again. Without consent, the app sends nothing to AI, including background photo descriptions.</li>
+      <li><strong>AI consent.</strong> The app asks right before the first action that would send anything to AI, never at launch. "Not now" cancels only that action. Settings &gt; AI &amp; privacy has "Stop sending to AI" to withdraw, and "Turn on AI features" to give consent again. Without consent, the app sends nothing to AI, including background photo descriptions. Photo memories are separate: they have their own switch, and "Stop sending to AI" does not turn them off.</li>
       <li><strong>Photo memories.</strong> Off unless you turn it on, with its own switch. Turning it off stops any run in progress.</li>
       <li><strong>Your choices in the app</strong> (arrives with sign-in). The switch "Use my choices to improve and personalize MiraNote" is on by default. Turning it off deletes the choices we collected at once, stops collecting them, and turns off personalization on your phone.</li>
       <li><strong>Delete your account</strong> (arrives with sign-in). Settings &gt; Account &gt; Delete account; see <a href="#accounts">Accounts and subscriptions</a>.</li>
       <li><strong>Delete your journal.</strong> Delete pages in the app, or delete the app to remove your journal from the phone.</li>
+      <li><strong>Ask us to delete data.</strong> In the beta our server does not know who sent a request: its logs hold IP addresses but no name or account, and they are deleted on the schedule above. For anything else, or once you have an account, email <!--email_off--><a href="mailto:support@miranote.app">support@miranote.app</a><!--/email_off--> and we will delete what we hold about you.</li>
     </ul>
 
+    <h2 id="where">Where your data goes</h2>
+    <p>Our server is in the United States. Depending on the feature, what you send then goes to China (DeepSeek, Alibaba Cloud), to Google (any of its regions), and to [YanYi's country]. If you use MiraNote from another country, including China, using an AI feature moves your data to these countries.</p>
+
     <h2 id="children">Children</h2>
-    <p>MiraNote is not directed to children under 13. If you believe a child under 13 has given us personal data, contact us.</p>
+    <p>MiraNote is not directed to children under 13. If you believe a child under 13 has given us personal data, email <!--email_off--><a href="mailto:support@miranote.app">support@miranote.app</a><!--/email_off--> and we will delete what we hold that can be linked to that child.</p>
 
     <h2 id="changes">Changes to this policy</h2>
     <p>When what the app sends or keeps changes, we update this page and its effective date. This page always shows the current version.</p>
