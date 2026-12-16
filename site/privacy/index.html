@@ -84,9 +84,9 @@
           </tr>
           <tr>
             <td data-label="Feature">Voice dictation</td>
-            <td data-label="What is sent">The recording. Our server sends it to a transcription service, which turns it into text; the text then goes to a provider for correction</td>
-            <td data-label="AI provider">YanYi, a transcription service run by <span class="tbc">[operator]</span>, for the audio. DeepSeek for the text</td>
-            <td data-label="Region">Audio: <span class="tbc">[country where YanYi runs]</span>. Text: China</td>
+            <td data-label="What is sent">The recording. Our server sends it to a transcription service, which turns it into text. The text is not sent to another provider</td>
+            <td data-label="AI provider">YanYi, a transcription service run by <span class="tbc">[operator]</span></td>
+            <td data-label="Region"><span class="tbc">[country where YanYi runs]</span></td>
           </tr>
           <tr>
             <td data-label="Feature">AI stickers, backgrounds and pictures</td>
@@ -124,7 +124,7 @@
     <p>Photo memories can also run overnight while your phone is charging and online, without the app open, but only while its switch is on. They never run in the App Store version.</p>
     <p>The providers' own terms say what they keep:</p>
     <ul>
-      <li><strong>DeepSeek</strong> is a company in China and processes what we send it there. Its terms for API customers do not say how long it keeps that data or whether it uses it to improve its models, so assume it may do both. We send DeepSeek what the table above lists for writing help, Mira chat and the text of a voice dictation, never your name or an account identifier, and the request comes from our server, not from your phone. What you write can still identify you if it is about you.</li>
+      <li><strong>DeepSeek</strong> is a company in China and processes what we send it there. Its terms for API customers do not say how long it keeps that data or whether it uses it to improve its models, so assume it may do both. We send DeepSeek what the table above lists for writing help and Mira chat, never your name or an account identifier, and the request comes from our server, not from your phone. What you write can still identify you if it is about you.</li>
       <li><strong>Alibaba Cloud Model Studio</strong> (its Beijing region, which we use) does not use API data to train its models without permission. Its terms for that region say it keeps conversation data only for the shortest time needed to provide the service, and stores the data of model calls as the law requires; they give no number of days. Alibaba's 30-day retention terms are for its international regions.</li>
       <li><strong>Google Vertex AI</strong> does not use prompts to train models. Google may log prompts to detect abuse. We use Vertex AI's global endpoint, so Google may process a request in any of its regions, not only the United States.</li>
     </ul>
