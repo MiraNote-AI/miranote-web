@@ -218,10 +218,10 @@
             <td data-label="Kept for">90 days unused</td>
           </tr>
           <tr>
-            <td data-label="Data">Server logs: user id and request id, never content</td>
+            <td data-label="Data">Server logs: each request's route and result (which can include ids of collections, pages and members), and your user id on sign-in and account events. Never content, and no IP addresses</td>
             <td data-label="Why">Fixing problems</td>
             <td data-label="After you delete your account">Not rewritten</td>
-            <td data-label="Kept for">30 days</td>
+            <td data-label="Kept for">30 days <span class="tbc">[log deletion job on the host: to confirm]</span></td>
           </tr>
           <tr>
             <td data-label="Data">Backups</td>
@@ -243,16 +243,27 @@
     </ul>
 
     <h2 id="shared">Shared collections (arrives with sign-in)</h2>
-    <p>Shared collections let you share chosen pages with a few people. This is the one case where your content is stored on our server.</p>
+    <p>Shared collections let you share chosen pages with a few people, up to 10 in a collection. This is the one case where your content is stored on our server. Sharing means following our <a href="/community/">community rules</a>.</p>
     <ul>
-      <li><strong>What is stored.</strong> When you add a page to a shared collection, a copy goes to our server: its text, photos, stickers, backdrop, voice clips and an image of the page, plus your display name and your membership. Photos are re-encoded without location data. Your journal stays on your phone; the original page never changes.</li>
-      <li><strong>Who sees it.</strong> The members of that collection. Anyone with an invite link can see a preview of the collection (its cover and recent pages) until the link expires or is reset.</li>
-      <li><strong>Where.</strong> In the United States: Fly.io (Ashburn, Virginia), Neon (AWS us-east-1) and object storage under US jurisdiction (Cloudflare R2, or Amazon S3 in us-east-1).</li>
-      <li><strong>Encryption.</strong> Standard encryption: HTTPS in transit and the providers' encryption at rest. Shared content is not end-to-end encrypted.</li>
-      <li><strong>AI.</strong> If any member asks Mira for help on a page made together, that page is sent to our AI providers as described above.</li>
-      <li><strong>How long.</strong> Until you remove it, leave the collection, or the owner deletes the collection. It is then deleted from our server within about an hour, and from backups within 30 days. Reports are kept for up to 1 year.</li>
-      <li><strong>Deleting your account</strong> removes everything you added to shared collections. Collections you own pass to another member. Copies other people made on their own devices are outside our control.</li>
-      <li><strong>Safety.</strong> You can report content and block people. We review reports and may remove content or accounts. Reports go to <!--email_off--><a href="mailto:safety@miranote.app">safety@miranote.app</a><!--/email_off-->, and we aim to answer within 24 hours.</li>
+      <li><strong>What is copied.</strong> When you add a page to a shared collection, the app makes a copy and sends it to our server: its text, photos, stickers, backdrop, voice clips and an image of the page. Photos are re-encoded with all their metadata removed, including location. The AI's descriptions of your photos are not copied. Your display name and your membership (which collections you are in, and your role) are stored too. Your journal stays on your phone. The original page never changes, and later edits to it reach the copy only if you tap Update.</li>
+      <li><strong>Who sees it.</strong> The members of that collection: its owner, editors and viewers. They see your display name, your role and what you added.</li>
+      <li><strong>Anyone with a link.</strong> An invite link also opens a web page of the collection, for people without the app. Anyone who has the link, including anyone it is forwarded to, can see there the collection's title, the owner's display name, how many pages and members it has, its cover, and an image of each of the 6 newest pages with its title and date. Each image shows the page as it looks, with its words and photos. The web page names no other member and does not play voice clips, and it asks search engines not to list it. A link works for 14 days, or until the owner resets or revokes it or deletes the collection.</li>
+      <li><strong>Where.</strong> In the United States. Shared pages, memberships and display names are stored in a database run by Neon in Amazon Web Services' us-east-1 region (Virginia). Photos, voice clips and page images are stored in Cloudflare R2 under its US jurisdiction, which keeps them stored and processed in the United States. Our server that handles sharing is in the United States, and Cloudflare carries the connection to it.</li>
+      <li><strong>Encryption.</strong> Standard encryption: HTTPS in transit, and at rest the providers' encryption (Neon and Cloudflare R2 both encrypt stored data with AES-256). Shared content is not end-to-end encrypted.</li>
+      <li><strong>AI on pages made together</strong> (arrives later). On a page made together, any member can ask Mira for help. That page, including what other members added, is then sent to our AI providers as described in <a href="#sent">What is sent</a>.</li>
+      <li><strong>How long.</strong> A shared page stays until its author or the owner deletes it, its author leaves or is removed from the collection, or the owner deletes the collection. Leaving or being removed takes your pages, and what you added to pages made together, out of that collection.
+        <ul>
+          <li>The page is deleted from our database at once. Its photos, voice clips and page image are deleted from storage within about an hour.</li>
+          <li>When you update a shared page, the photos, voice clips and page image it no longer uses are deleted from storage within about 7 days.</li>
+          <li>Database backups age out within 30 days. Shared photos, voice clips and page images are not kept in backups, so once deleted they are gone.</li>
+          <li>The record of which pages changed, used to keep phones in sync, holds ids only and no content. It is kept for 30 days, except the latest entry for each page still shared, which is kept as long as the page.</li>
+          <li>Reports are kept for 1 year from the report.</li>
+        </ul>
+      </li>
+      <li><strong>Deleting your account</strong> removes everything you added to shared collections within about an hour: your pages, what you added to pages made together, their files, your display name, your memberships and your blocks. Collections you own pass to the editor who joined first, or are deleted if no editor is left. Links you made stop working. Reports you made, or that were made about you, are kept for up to 1 year with your account removed from them.</li>
+      <li><strong>Copies on other people's phones.</strong> Members' phones keep a copy of the collection's pages so they can show them. When something is removed from our server, it leaves their phones at their next sync. What someone keeps outside MiraNote, such as a screenshot, is outside our control.</li>
+      <li><strong>Reporting and blocking.</strong> You can report a shared page or a person in the app, and anyone can report a shared link from its web page. A report holds the reason you pick and an optional note. Blocking someone hides their pages and what they add from you in every collection, removes them from collections you own, and stops them joining those collections. You can also email a report to <!--email_off--><a href="mailto:safety@miranote.app">safety@miranote.app</a><!--/email_off-->. We review reports, aim to answer within 24 hours, and may remove content or suspend accounts.</li>
+      <li><strong>Children.</strong> Shared collections are not meant for children under 13 (see <a href="#children">Children</a>).</li>
     </ul>
 
     <h2 id="choices">Your choices</h2>
@@ -278,6 +289,7 @@
     <ul>
       <li>Privacy and general questions: <!--email_off--><a href="mailto:support@miranote.app">support@miranote.app</a><!--/email_off--></li>
       <li>Reports about content or people: <!--email_off--><a href="mailto:safety@miranote.app">safety@miranote.app</a><!--/email_off--></li>
+      <li>What may be shared: <a href="/community/">Community rules</a></li>
       <li>Help with the app: <a href="/support/">Support</a></li>
     </ul>
   </main>
@@ -285,6 +297,7 @@
     <div class="wrap">
       <nav aria-label="Site">
         <a href="/privacy/">Privacy</a>
+        <a href="/community/">Community rules</a>
         <a href="/support/">Support</a>
         <a href="/support/#safety">Safety</a>
       </nav>
