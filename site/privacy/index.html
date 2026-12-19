@@ -84,7 +84,7 @@
           </tr>
           <tr>
             <td data-label="Feature">Voice dictation</td>
-            <td data-label="What is sent">The recording, with up to 500 words and names from your own writing, the corrections you made to earlier dictations, and up to 300 characters of the page before the recording, so names come out right. Our server sends them to our own speech-to-text service, which turns the recording into text. If that service does not answer, our server turns the recording into text itself and sends that text to DeepSeek to fix mistakes</td>
+            <td data-label="What is sent">The recording. Our server sends it to our own speech-to-text service, which turns it into text. If that service does not answer, our server turns the recording into text itself and sends that text to DeepSeek to fix mistakes</td>
             <td data-label="AI provider">Our own speech-to-text service (Qwen3-ASR, an open model we run ourselves). If it does not answer: Whisper on our server, then DeepSeek</td>
             <td data-label="Region"><span class="tbc">[country where our speech-to-text service runs]</span>. If it does not answer: United States, then DeepSeek in China</td>
           </tr>
@@ -140,7 +140,7 @@
         <tbody>
           <tr>
             <td data-label="What">Writing help, voice dictation, images</td>
-            <td data-label="What is kept">Your words, recordings and photos are not stored. Requests are handled in memory; temporary files are deleted when the request ends. The same holds for our speech-to-text service: it keeps no recording, text or word list. What the service logs keep is in the last row</td>
+            <td data-label="What is kept">Your words, recordings and photos are not stored. Requests are handled in memory; temporary files are deleted when the request ends. The same holds for our speech-to-text service: it keeps no recording or text. What the service logs keep is in the last row</td>
             <td data-label="For how long">Only during the request</td>
           </tr>
           <tr>
