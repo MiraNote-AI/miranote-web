@@ -48,7 +48,7 @@
       <li>Your journal (pages, photos, stickers, voice notes) lives on your phone. Our server does not store it.</li>
       <li>When you use an AI feature, what that feature needs (for example the words of a block, or a photo) goes through our server to an AI provider, and the answer comes back. Our server does not store your journal; the few things it does keep, and for how long, are listed below.</li>
       <li>The app asks before the first AI feature sends anything, and you can stop sending to AI at any time in Settings.</li>
-      <li>Some AI providers we use process data in China, and voice recordings go to a transcription service in <span class="tbc">[country]</span>. The table below names each one and where it processes data.</li>
+      <li>Some AI providers we use process data in China. Voice recordings go to our own speech-to-text service, in <span class="tbc">[country where our speech-to-text service runs]</span>. The table below names each one and where it processes data.</li>
       <li>Nothing the app sends is used to track you. We do not sell your data and never will.</li>
     </ul>
 
@@ -84,9 +84,9 @@
           </tr>
           <tr>
             <td data-label="Feature">Voice dictation</td>
-            <td data-label="What is sent">The recording. Our server sends it to a transcription service, which turns it into text. The text is not sent to another provider</td>
-            <td data-label="AI provider">YanYi, a transcription service run by <span class="tbc">[operator]</span></td>
-            <td data-label="Region"><span class="tbc">[country where YanYi runs]</span></td>
+            <td data-label="What is sent">The recording, with up to 500 words and names from your own writing, the corrections you made to earlier dictations, and up to 300 characters of the page before the recording, so names come out right. Our server sends them to our own speech-to-text service, which turns the recording into text. If that service does not answer, our server turns the recording into text itself and sends that text to DeepSeek to fix mistakes</td>
+            <td data-label="AI provider">Our own speech-to-text service (Qwen3-ASR, an open model we run ourselves). If it does not answer: Whisper on our server, then DeepSeek</td>
+            <td data-label="Region"><span class="tbc">[country where our speech-to-text service runs]</span>. If it does not answer: United States, then DeepSeek in China</td>
           </tr>
           <tr>
             <td data-label="Feature">AI stickers, backgrounds and pictures</td>
@@ -124,7 +124,7 @@
     <p>Photo memories can also run overnight while your phone is charging and online, without the app open, but only while its switch is on. They never run in the App Store version.</p>
     <p>The providers' own terms say what they keep:</p>
     <ul>
-      <li><strong>DeepSeek</strong> is a company in China and processes what we send it there. Its terms for API customers do not say how long it keeps that data or whether it uses it to improve its models, so assume it may do both. We send DeepSeek what the table above lists for writing help and Mira chat, never your name or an account identifier, and the request comes from our server, not from your phone. What you write can still identify you if it is about you.</li>
+      <li><strong>DeepSeek</strong> is a company in China and processes what we send it there. Its terms for API customers do not say how long it keeps that data or whether it uses it to improve its models, so assume it may do both. We send DeepSeek what the table above lists for writing help and Mira chat, and the text of a voice dictation when our speech-to-text service does not answer, never your name or an account identifier, and the request comes from our server, not from your phone. What you write can still identify you if it is about you.</li>
       <li><strong>Alibaba Cloud Model Studio</strong> (its Beijing region, which we use) does not use API data to train its models without permission. Its terms for that region say it keeps conversation data only for the shortest time needed to provide the service, and stores the data of model calls as the law requires; they give no number of days. Alibaba's 30-day retention terms are for its international regions.</li>
       <li><strong>Google Vertex AI</strong> does not use prompts to train models. Google may log prompts to detect abuse. We use Vertex AI's global endpoint, so Google may process a request in any of its regions, not only the United States.</li>
     </ul>
@@ -140,7 +140,7 @@
         <tbody>
           <tr>
             <td data-label="What">Writing help, voice dictation, images</td>
-            <td data-label="What is kept">Your words, recordings and photos are not stored. Requests are handled in memory; temporary files are deleted when the request ends. What the service logs keep is in the last row</td>
+            <td data-label="What is kept">Your words, recordings and photos are not stored. Requests are handled in memory; temporary files are deleted when the request ends. The same holds for our speech-to-text service: it keeps no recording, text or word list. What the service logs keep is in the last row</td>
             <td data-label="For how long">Only during the request</td>
           </tr>
           <tr>
@@ -277,7 +277,7 @@
     </ul>
 
     <h2 id="where">Where your data goes</h2>
-    <p>Our server is in the United States. Depending on the feature, what you send then goes to China (DeepSeek, Alibaba Cloud), to Google (any of its regions), and to <span class="tbc">[YanYi's country]</span>. If you use MiraNote from another country, including China, using an AI feature moves your data to these countries.</p>
+    <p>Our server is in the United States. Depending on the feature, what you send then goes to China (DeepSeek, Alibaba Cloud), to Google (any of its regions), and to <span class="tbc">[country where our speech-to-text service runs]</span> for voice recordings. If you use MiraNote from another country, including China, using an AI feature moves your data to these countries.</p>
 
     <h2 id="children">Children</h2>
     <p>MiraNote is not directed to children under 13. If you believe a child under 13 has given us personal data, email <!--email_off--><a href="mailto:support@miranote.app">support@miranote.app</a><!--/email_off--> and we will delete what we hold that can be linked to that child.</p>
