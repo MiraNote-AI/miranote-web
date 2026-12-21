@@ -49,6 +49,7 @@
       <li>When you use an AI feature, what that feature needs (for example the words of a block, or a photo) goes through our server to an AI provider, and the answer comes back. Our server does not store your journal; the few things it does keep, and for how long, are listed below.</li>
       <li>The app asks before the first AI feature sends anything, and you can stop sending to AI at any time in Settings.</li>
       <li>Some AI providers we use process data in China. Voice recordings go to our own speech-to-text service, in the United States. The table below names each one and where it processes data.</li>
+      <li>In the TestFlight beta the app also sends daily counts of what you use, never your content. See <a href="#choices">Your choices</a>.</li>
       <li>Nothing the app sends is used to track you. We do not sell your data and never will.</li>
     </ul>
 
@@ -130,7 +131,9 @@
     </ul>
     <p class="muted">The providers named above are the ones our server is configured to use today. We review this policy whenever we change a provider or model.</p>
 
-    <h3 id="feedback">Beta feedback (TestFlight only)</h3>
+    <h3 id="feedback">Beta feedback and usage counts (TestFlight only)</h3>
+    <p>Once a day, TestFlight builds send our server counts of what you did in the app. When the app asks a short question, the answer you tap is sent too. Both carry a random tester code made on your iPhone, never your words, photos or voice. <a href="#kept">What our server keeps</a> lists them.</p>
+    <p>A note you write under one of the app's short questions goes through our server, which does not store it, to a private channel the team reads in Discord, our team chat service, with your answer and your tester code. We delete those messages within 30 days after the beta ends, or sooner if you ask.</p>
     <p>Screenshots and comments you send with TestFlight go to Apple and reach us as described in <a href="#who">Who we are</a>. A screenshot shows us whatever was on your screen, such as a journal page; you can draw over anything private before you send it. Email to <!--email_off--><a href="mailto:support@miranote.app">support@miranote.app</a><!--/email_off--> reaches us with your email address.</p>
 
     <h2 id="kept">What our server keeps and for how long</h2>
@@ -160,6 +163,11 @@
             <td data-label="What">Photo memories log</td>
             <td data-label="What is kept">The AI's text about the photos and the photo numbers. No photos</td>
             <td data-label="For how long">7 days</td>
+          </tr>
+          <tr>
+            <td data-label="What">Beta answers and usage counts (TestFlight only)</td>
+            <td data-label="What is kept">Counts of what you did in the app each day (for example how many pages you saved, which layouts and styles you tried and kept, how many of Mira's changes you kept or reverted, how many photo memories you opened and kept), the answer you tap when the app asks a short question, the day, your time zone, the app build, and a random tester code made on your iPhone. No words, photos, titles or voice, and not linked to your account or Apple ID</td>
+            <td data-label="For how long">90 days from when they arrive; deleted sooner when you turn the counts off (see <a href="#choices">Your choices</a>)</td>
           </tr>
           <tr>
             <td data-label="What">Service logs</td>
@@ -273,6 +281,7 @@
     <ul>
       <li><strong>AI consent.</strong> The app asks right before the first action that would send anything to AI, never at launch. "Not now" cancels only that action. Settings &gt; AI &amp; privacy has "Stop sending to AI" to withdraw, and "Turn on AI features" to give consent again. Without consent, the app sends nothing to AI, including background photo descriptions. Photo memories are separate: they have their own switch, and "Stop sending to AI" does not turn them off.</li>
       <li><strong>Photo memories.</strong> Off unless you turn it on, with its own switch. Turning it off stops any run in progress.</li>
+      <li><strong>Beta answers and usage counts</strong> (TestFlight only). On in TestFlight builds, with a notice the first time you open the app. Settings &gt; Testing turns the counts and the questions off separately; turning the counts off deletes what your iPhone sent. Deleting your account deletes them too. You can also email us your tester code and we will delete them.</li>
       <li><strong>Your choices in the app</strong> (arrives with sign-in). The switch "Use my choices to improve and personalize MiraNote" is on by default. Turning it off deletes the choices we collected at once, stops collecting them, and turns off personalization on your phone.</li>
       <li><strong>Delete your account</strong> (arrives with sign-in). Settings &gt; Account &gt; Delete account; see <a href="#accounts">Accounts and subscriptions</a>.</li>
       <li><strong>Delete your journal.</strong> Delete pages in the app, or delete the app to remove your journal from the phone.</li>
